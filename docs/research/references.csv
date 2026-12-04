@@ -1,0 +1,83 @@
+openalex_id,doi,title,year,authors
+https://openalex.org/W12323216,https://doi.org/10.1071/wf14085,Data assimilation of dead fuel moisture observations from remote automated weather stations,2016,Martin Vejmelka; Adam Krzysztof Kochanski; Jan Mandel
+https://openalex.org/W2118944089,https://doi.org/10.1071/wf14074,"Toward an integrated system for fire, smoke and air quality simulations",2015,Adam K. Kochanski; Mary Ann Jenkins; Kara M. Yedinak; Jan Mandel; Jonathan Beezley; Brian Lamb
+https://openalex.org/W1537949103,https://doi.org/10.1002/jgrd.50436,The importance of low‐level environmental vertical wind shear to wildfire propagation: Proof of concept,2013,Adam Krzysztof Kochanski; Mary Ann Jenkins; Ruiyu Sun; Steven K. Krueger; Sepideh Abedi; Joseph J. Charney
+https://openalex.org/W2065593707,https://doi.org/10.1016/j.foreco.2012.12.014,Real time simulation of 2007 Santa Ana fires,2013,Adam Krzysztof Kochanski; Mary Ann Jenkins; Jan Mandel; Jonathan Beezley; Steven K. Krueger
+https://openalex.org/W2139953198,https://doi.org/10.1071/wf12072,Large eddy simulation of atypical wildland fire spread on leeward slopes,2013,Colin C. Simpson; Jason John Sharples; Jason P. Evans; Matthew Francis McCabe
+https://openalex.org/W2593981396,https://doi.org/10.5194/gmd-6-1109-2013,Evaluation of WRF-SFIRE performance with field observations from the FireFlux experiment,2013,Adam Krzysztof Kochanski; Mary Ann Jenkins; Jan Mandel; Jonathan Beezley; Craig B. Clements; Steven K. Krueger
+https://openalex.org/W2101446407,https://doi.org/10.48550/arxiv.1309.0159,Data assimilation of fuel moisture in WRF-SFIRE,2013,Martin Vejmelka; Adam Krzysztof Kochanski; Jan Mandel
+https://openalex.org/W1485641089,https://doi.org/10.48550/arxiv.1304.7703,Air pollution forecasting by coupled atmosphere-fire model WRF and SFIRE with WRF-Chem,2013,Adam Krzysztof Kochanski; Jonathan Beezley; Jan Mandel; Craig B. Clements
+https://openalex.org/W2005089486,https://doi.org/10.1175/jamc-d-12-023.1,WRF-Fire: Coupled Weather–Wildland Fire Modeling with the Weather Research and Forecasting Model,2012,Janice L. Coen; Marques Cameron; John G. Michalakes; Edward G. Patton; Philip J. Riggan; Kara M. Yedinak
+https://openalex.org/W1605872169,https://doi.org/10.48550/arxiv.1208.1059,WRF fire simulation coupled with a fuel moisture model and smoke transport by WRF-Chem,2012,Adam Krzysztof Kochanski; Jonathan Beezley; Jan Mandel; Minjeong Kim
+https://openalex.org/W1595220212,https://doi.org/10.1007/978-3-642-29843-1_33,Simulation of the 2009 Harmanli Fire (Bulgaria),2012,G. Jordanov; Jonathan Beezley; Nina Dobrinkova; Adam Krzysztof Kochanski; Jan Mandel; Bedřich Sousedík
+https://openalex.org/W2045397018,https://doi.org/10.1109/igarss.2012.6352419,Data management and analysis with WRF and SFIRE,2012,Jonathan Beezley; Mavin Martin; Paul Rosen; Jan Mandel; Adam Krzysztof Kochanski
+https://openalex.org/W2127558008,https://doi.org/10.1016/j.procs.2012.04.119,Assimilation of Perimeter Data and Coupling with Fuel Moisture in a Wildland Fire–Atmosphere DDDAS,2012,Jan Mandel; Jonathan Beezley; Adam Krzysztof Kochanski; Volodymyr Y. Kondratenko; Minjeong Kim
+https://openalex.org/W1549254175,https://doi.org/10.1007/978-3-642-18466-6_15,WRF-Fire Applied in Bulgaria,2011,Nina Dobrinkova; G. Jordanov; Jan Mandel
+https://openalex.org/W2093307012,https://doi.org/10.1016/j.atmosenv.2011.11.022,Thermal decomposition and combustion chemistry of cellulosic biomass,2011,Andrew L. Sullivan; Rowena V. Ball
+https://openalex.org/W2350122312,https://doi.org/10.36334/modsim.2011.a2.peace,"The Kangaroo Island bushfires of 2007, A meteorological case study and WRF-fire simulation",2011,Mika Peace; Trent W. Mattner; Graham A. Mills
+https://openalex.org/W2152811544,https://doi.org/10.5194/gmd-4-625-2011,The Fire INventory from NCAR (FINN): a high resolution global model to estimate the emissions from open burning,2011,Christine Wiedinmyer; S. K. Akagi; R. J. Yokelson; L. K. Emmons; Jassim A. Al-Saadi; John J. Orlando; A. J. Soja
+https://openalex.org/W2021513946,https://doi.org/10.1155/2011/540390,Simulation of Coupled Fire/Atmosphere Interaction with the MesoNH‐ForeFire Models,2011,Jean‐Baptiste Filippi; Frédéric Bosseur; Xavier Pialat; Paul‐Antoine Santoni; Susanna Strada; Céline H. Mari
+https://openalex.org/W2143636346,,Reaction diffusion equations and numerical wildland fire models,2011,Minjeong Kim
+https://openalex.org/W2786473574,,Integrating high-resolution static data into WRF for real fire simulations,2011,Jonathan Beezley
+https://openalex.org/W1630751796,https://doi.org/10.48550/arxiv.1107.2675,Ignition from a Fire Perimeter in a WRF Wildland Fire Model,2011,Volodymyr Y. Kondratenko; Jonathan Beezley; Adam Krzysztof Kochanski; Jan Mandel
+https://openalex.org/W1483839007,https://doi.org/10.5194/gmd-4-591-2011,Coupled atmosphere-wildland fire modeling with WRF 3.3 and SFIRE 2011,2011,Jan Mandel; Jonathan Beezley; Adam Krzysztof Kochanski
+https://openalex.org/W2963571177,https://doi.org/10.48550/arxiv.1111.4610,A wildland fire modeling and visualization environment,2011,Jan Mandel; Jonathan Beezley; Adam Krzysztof Kochanski; Volodymyr Y. Kondratenko; Lin Zhang; Erik Anderson; Joel Daniels; Cláudio T. Silva; Christopher R. Johnson
+https://openalex.org/W2950341597,https://doi.org/10.48550/arxiv.1007.5347,WRF-Fire Applied in Bulgaria,2010,Nina Dobrinkova; G. Jordanov; Jan Mandel
+https://openalex.org/W2990544881,,The Fluid Dynamical Forces Involved in Grass Fire Propagation,2010,Mary Ann Jenkins; Adam Krzysztof Kochanski; Steven K. Krueger; William Mell; R. McDermott
+https://openalex.org/W1631614489,,Simulation of the Meadow Creek fire using WRF-Fire,2010,Jonathan Beezley; Adam Krzysztof Kochanski; Volodymyr Y. Kondratenko; Jan Mandel; Bedřich Sousedík
+https://openalex.org/W2005175503,https://doi.org/10.1071/wf09005,Simple models for predicting dead fuel moisture in eucalyptus forests,2010,Stuart Matthews; Jim S. Gould; W. L. McCaw
+https://openalex.org/W1989984810,https://doi.org/10.1142/9789814324441_0089,FAST FOURIER TRANSFORM ENSEMBLE KALMAN FILTER WITH APPLICATION TO A COUPLED ATMOSPHERE-WILDLAND FIRE MODEL,2010,Jan Mandel; Jonathan Beezley; Volodymyr Y. Kondratenko
+https://openalex.org/W1998525406,https://doi.org/10.1071/wf06144,"Wildland surface fire spread modelling, 1990–2007. 3: Simulation and mathematical analogue models",2009,Andrew L. Sullivan
+https://openalex.org/W2097086408,https://doi.org/10.1071/wf06142,"Wildland surface fire spread modelling, 1990–2007. 2: Empirical and quasi-empirical models",2009,Andrew L. Sullivan
+https://openalex.org/W2145445755,https://doi.org/10.1071/wf06143,"Wildland surface fire spread modelling, 1990–2007. 1: Physical and quasi-physical models",2009,Andrew L. Sullivan
+https://openalex.org/W2091674349,https://doi.org/10.1071/wf07072,The importance of fire–atmosphere coupling and boundary-layer turbulence to wildfire spread,2009,Ruiyu Sun; Steven K. Krueger; Mary Ann Jenkins; Michael A. Zulauf; Joseph J. Charney
+https://openalex.org/W1983520334,https://doi.org/10.1016/j.camwa.2008.10.089,Modeling wildland fire propagation with level set methods,2009,Vivien Mallet; David Elliot Keyes; Francis E. Fendell
+https://openalex.org/W2113769878,https://doi.org/10.1109/mcs.2009.932224,Data assimilation for wildland fires,2009,Jan Mandel; Jonathan Beezley; Janice L. Coen; Minjeong Kim
+https://openalex.org/W2053535523,https://doi.org/10.3894/james.2009.1.11,Coupled Atmosphere‐Wildland Fire Modelling,2009,Jean‐Baptiste Filippi; Frédéric Bosseur; Céline H. Mari; Christine Lac; Patrick Le Moigne; Bénédicte Cuenot; Denis P. Veynante; D. Cariolle; Jacques‐Henri Balbi
+https://openalex.org/W2043347079,https://doi.org/10.1016/j.combustflame.2009.07.010,A physical model for wildland fires,2009,Jacques‐Henri Balbi; Frédéric Morandini; Xavier Silvani; Jean‐Baptiste Filippi; F. Rinieri
+https://openalex.org/W1510687422,,"Simulation of a severe thunderstorm event during the field experiment of STORM programme 2006, using WRF-NMM model",2008,A. J. Litta; U. C. Mohanty
+https://openalex.org/W2952178996,https://doi.org/10.3402/tellusa.v60i1.15273,Morphing ensemble Kalman filters,2008,Jonathan Beezley; Jan Mandel
+https://openalex.org/W2037849909,https://doi.org/10.1016/j.foreco.2008.09.039,Assessing fire risk using Monte Carlo simulations of fire spread,2008,Yohay Carmel; Shlomit Paz; Faris Jahashan; Maxim Shoshany
+https://openalex.org/W2915783575,https://doi.org/10.5065/d68s4mvh,A Description of the Advanced Research WRF Version 3,2008,"William C. Skamarock; Joseph B. Klemp; Jimy Dudhia; Gill, David; Dale Melvyn Barker; Wei Wang; Xiang‐Yu Huang; Duda, Michael"
+https://openalex.org/W2132443652,https://doi.org/10.5194/acp-7-645-2007,"The Chisholm firestorm: observed microstructure, precipitation and lightning activity of a pyro-cumulonimbus",2007,Daniel Rosenfeld; Michael D. Fromm; Jörg Trentmann; Gunnar Luderer; Meinrat Otto Andreae; R. Servranckx
+https://openalex.org/W2142442301,https://doi.org/10.1175/bams-88-9-1369,Observing the Dynamics of Wildland Grass Fires: FireFlux—A Field Validation Experiment,2007,Craig B. Clements; Shiyuan Zhong; Scott L. Goodrick; Ju Li; Brian E. Potter; Xindi Bian; Warren E. Heilman; Joseph J. Charney; Ryan Perna; Meongdo Jang; Dae-Gyun Lee; M. Patel; Susan Street; Glenn Aumann
+https://openalex.org/W2596469393,,"BehavePlus fire modeling system: Past, present, and future",2007,Patricia L. Andrews
+https://openalex.org/W2157999937,https://doi.org/10.1007/s10651-007-0033-0,A two-stage ensemble Kalman filter for smooth data assimilation,2007,Craig J. Johns; Jan Mandel
+https://openalex.org/W2027971388,https://doi.org/10.1071/wf06002,A physics-based approach to modelling grassland fires,2007,William Mell; Mary Ann Jenkins; Jim S. Gould; Phil Cheney
+https://openalex.org/W2118889573,https://doi.org/10.1029/2005gl025161,Violent pyro‐convective storm devastates Australia's capital and pollutes the stratosphere,2006,Michael D. Fromm; Andrew C. Tupper; Daniel Rosenfeld; R. Servranckx; Rick H. D. McRae
+https://openalex.org/W1498638438,https://doi.org/10.1007/11758501_73,Improved Prediction Methods for Wildfires Using High Performance Computing: A Comparison,2006,Germán Bianchini; Ana Cortés; Tomàs Margalef; Emilio Luque
+https://openalex.org/W2503708758,https://doi.org/10.1007/11758501,"Computational Science – ICCS 2006: 6th International Conference, Reading, UK, May 28-31, 2006, Proceedings, Part I",2006,Vassil Alexandrov; G.D. van Albada; Peter M. A. Sloot; Jack J. Dongarra; ICCS 2006
+https://openalex.org/W1580078593,,An Overview of FlamMap Fire Modeling Capabilities,2006,Mark A. Finney
+https://openalex.org/W1571411223,https://doi.org/10.2737/rmrs-gtr-153,Standard fire behavior fuel models: a comprehensive set for use with Rothermel's surface fire spread model,2005,Joe H. Scott; Robert E. Burgan
+https://openalex.org/W2107625306,https://doi.org/10.1071/wf04047,Simulation of the Big Elk Fire using coupled atmosphere–fire modeling,2005,Janice L. Coen
+https://openalex.org/W2083789510,https://doi.org/10.1029/2004jd005597,Numerical simulations of grass fires using a coupled atmosphere–fire model: Basic fire behavior and dependence on wind speed,2005,Rodman Linn; Philip Cunningham
+https://openalex.org/W2121690346,https://doi.org/10.1016/j.atmosenv.2005.04.027,Fully coupled “online” chemistry within the WRF model,2005,Georg Grell; Steven E. Peckham; Rainer Schmitz; S. A. McKeen; G. J. Frost; William C. Skamarock; Brian K. Eder
+https://openalex.org/W1975120840,https://doi.org/10.1016/j.combustflame.2004.05.001,Modeling the propagation of a wildfire through a Mediterranean shrub using a multiphase formulation,2004,Dominique Morvan; Jean‐Luc Dupuy
+https://openalex.org/W1561894209,https://doi.org/10.1071/wf03043,Description of a coupled atmosphere–fire model,2004,Terry L. Clark; Janice L. Coen; Don J. Latham
+https://openalex.org/W4288073493,https://doi.org/10.1007/b97989,"Computational Science - ICCS 2004: 4th International Conference, Kraków, Poland, June 6-9, 2004, Proceedings, Part III",2004,Marian Bubak; Jack J. Dongarra; Peter M. A. Sloot; G.D. van Albada
+https://openalex.org/W1653720760,https://doi.org/10.1007/978-3-540-24688-6_94,A Note on Dynamic Data Driven Wildfire Modeling,2004,Jan Mandel; M. Chen; Leopoldo P. Franca; Craig J. Johns; Anatolii A. Puhalskii; Janice L. Coen; Craig C. Douglas; Robert L. Kremens; Anthony Vodacek; W. Zhao
+https://openalex.org/W2093834886,https://doi.org/10.1007/b98879,Level Set Methods and Dynamic Implicit Surfaces,2003,Stanley Osher; Ronald P. Fedkiw
+https://openalex.org/W2099722563,https://doi.org/10.1071/wf02007,Studying wildfire behavior using FIRETEC,2002,Rodman Linn; Jon Reisner; Jonah J. Colman; J. Winterkamp
+https://openalex.org/W2025693723,https://doi.org/10.1139/x02-068,Fire growth using minimum travel time methods,2002,Mark A. Finney
+https://openalex.org/W1596195796,https://doi.org/10.1017/cbo9780511802270,"Atmospheric Modeling, Data Assimilation and Predictability",2002,Eugenia Kalnay
+https://openalex.org/W2501170960,https://doi.org/10.1016/b978-012386660-8/50008-8,Wind-Aided Fire Spread,2001,Francis E. Fendell; M.F. Wolff
+https://openalex.org/W2483359648,https://doi.org/10.1016/b978-012386660-8/50006-4,Water Relations of Forest Fuels,2001,Ralph M. Nelson
+https://openalex.org/W1964051204,https://doi.org/10.1007/978-1-4612-1252-2_4,RSL: A Parallel Runtime System Library for Regional Atmospheric Models with Nesting,2000,John G. Michalakes
+https://openalex.org/W2162886934,https://doi.org/10.1139/x00-032,Prediction of diurnal change in 10-h fuel stick moisture content,2000,Ralph M. Nelson
+https://openalex.org/W2065577834,https://doi.org/10.1071/wf9980159,Fuel Models and Fire Potential From Satellite and Surface Observations,1998,RE Burgan; RW Klaver; JM Klaver
+https://openalex.org/W1531419578,https://doi.org/10.2737/rmrs-rp-4,FARSITE: Fire Area Simulator-model development and evaluation,1998,Mark A. Finney
+https://openalex.org/W2176221034,https://doi.org/10.1175/1520-0450(1996)035<0875:acamcf>2.0.co;2,A Coupled Atmosphere–Fire Model: Convective Feedback on Fire-Line Dynamics,1996,Terry L. Clark; Mary Ann Jenkins; Janice L. Coen; David R. Packham
+https://openalex.org/W2131363206,https://doi.org/10.1071/wf9960177,A Coupled Atmosphere-Fire Model: Role of the Convective Froude Number and Dynamic Fingering at the Fireline,1996,TL Clark; MA Jenkins; Janice L. Coen; David R. Packham
+https://openalex.org/W2138869783,https://doi.org/10.1071/wf9950081,Modeling Ignition and Burning Rate of Large Woody Natural Fuels,1995,Frank A. Albini; ED Reinhardt
+https://openalex.org/W2150479603,https://doi.org/10.1071/wf9950173,Calibration of a Large Fuel Burnout Model,1995,Frank A. Albini; JK Brown; ED Reinhardt; Roger D. Ottmar
+https://openalex.org/W2109039041,https://doi.org/10.1007/bf00183958,The interaction of wind and fire,1991,Tom Beer
+https://openalex.org/W2055938690,https://doi.org/10.1175/1520-0469(1990)047<2784:aodepm>2.0.co;2,A One-Dimensional Entraining/Detraining Plume Model and Its Application in Convective Parameterization,1990,John S. Kain; J. Michael Fritsch
+https://openalex.org/W2346742934,,Equations and FORTRAN program for the Canadian Forest Fire Weather Index System,1985,Van Wagner
+https://openalex.org/W2121711781,https://doi.org/10.1080/00102208208923599,Response of Free-Burning Fires to Nonsteady Wind,1982,Frank A. Albini
+https://openalex.org/W2170611232,https://doi.org/10.2737/int-gtr-122,Aids to determining fuel models for estimating fire behavior,1982,Hal E. Anderson
+https://openalex.org/W1977556669,https://doi.org/10.1016/0010-2180(81)90014-6,A model for the wind-blown flame from a line fire☆,1981,Frank A. Albini
+https://openalex.org/W2013882862,https://doi.org/10.1175/1520-0450(1976)015<0127:esoaac>2.0.co;2,Experimental Study of an Artificial Convective Plume Initiated from the Ground,1976,B. Bénech
+https://openalex.org/W133894003,,Estimating wildfire behavior and effects,1976,Frank A. Albini
+https://openalex.org/W7209662758,,THE WEATHER RESEARCH AND FORECASTING MODEL: 2010 ANNUAL UPDATE,,Jimy Dudhia
+https://openalex.org/W2017245308,,State Estimation Using Particle Filters in Wildfire Spread Simulation,,Feng Gu; Xuefeng Yan; Xiaolin Hu
+https://openalex.org/W7100509625,,Metadata unavailable,,
