@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "wrf-sfire",
+  "status": "linux-build-in-progress",
+  "source_repository": "openwfm/WRF-SFIRE",
+  "engine_commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+  "scope": "Pinned Linux idealized-fire build recipe; build and case execution pending",
+  "access": "public source/release or official platform setup",
+  "native_case": null,
+  "benchmark_ready": false,
+  "parameter_inventory_complete": false,
+  "accepted_runs": 0
+}

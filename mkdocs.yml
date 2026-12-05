@@ -4,6 +4,7 @@ site_url: https://burnament.github.io/wrf-sfire/
 repo_url: https://github.com/Burnament/wrf-sfire
 repo_name: Burnament/wrf-sfire
 nav:
+  - Native execution and accounting: native.md
   - Agents: agents.md
   - Overview: index.md
   - Model guide: model.md
