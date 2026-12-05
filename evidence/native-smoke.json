@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "wrf-sfire",
+  "scenario_id": "upstream-hill-sfire-shortened-20s",
+  "purpose": "native-smoke",
+  "timestamp": "2026-12-05T19:33:32.837067+00:00",
+  "engine_commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+  "engine_dirty": true,
+  "engine_patch_sha256": null,
+  "executable_sha256": "06dbbe8641183e6db09f8540e7e69c9507304ee469dd9992cc5d20a13466aa3b",
+  "argv": [
+    "/usr/bin/python3",
+    "{output}/run_case.py"
+  ],
+  "native_executables": [
+    {
+      "path": "main/ideal.exe",
+      "sha256": "26e3bced61cc8cc49aa7ba3b4511e551eb5150c20b7e688bcdb331a4d8093750"
+    },
+    {
+      "path": "main/wrf.exe",
+      "sha256": "df7a14967702fedb5e42c91afcda462367319b515c971acd248484eb5203f7d0"
+    }
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1"
+  },
+  "status": "completed",
+  "exit_code": 0,
+  "timed_out": false,
+  "missing_outputs": [],
+  "accounting": {
+    "schema_version": "1.0.0",
+    "review_status": "pending",
+    "parameters": {
+      "coverage": "declared-only; fuel table and effective defaults incomplete",
+      "active_scalar_count": null,
+      "calibrated_scalar_count": null,
+      "declared_scalar_count": 284,
+      "entries": [
+        {
+          "name": "run_days",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "run_hours",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "run_minutes",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "run_seconds",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_year",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_month",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_day",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_hour",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_minute",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "start_second",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_year",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_month",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_day",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_hour",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_minute",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "end_second",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "history_interval_s",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "frames_per_outfile",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "restart",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "restart_interval_s",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "io_form_history",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "io_form_restart",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "io_form_input",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "io_form_boundary",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "debug_level",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "time_step",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "time_step_fract_num",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "time_step_fract_den",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "max_dom",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "s_we",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "e_we",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "s_sn",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "e_sn",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "s_vert",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "e_vert",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "dx",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "dy",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "ztop",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "grid_id",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "parent_id",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "i_parent_start",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "j_parent_start",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "parent_grid_ratio",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "parent_time_step_ratio",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "feedback",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "smooth_option",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "sr_x",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "sr_y",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "mp_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "ra_lw_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "ra_sw_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "radt",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "sf_sfclay_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "sf_surface_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "bl_pbl_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "bldt",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "cu_physics",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "cudt",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "isfflx",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "ifsnow",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "icloud",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "num_soil_layers",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "mp_zero_out",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "rk_ord",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "diff_opt",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "km_opt",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "damp_opt",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "zdamp",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "dampcoef",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "khdif",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "kvdif",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "smdiv",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "emdiv",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "epssm",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "mix_full_fields",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "non_hydrostatic",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "h_mom_adv_order",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "v_mom_adv_order",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "h_sca_adv_order",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "v_sca_adv_order",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "time_step_sound",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "moist_adv_opt",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "scalar_adv_opt",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "periodic_x",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "symmetric_xs",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "symmetric_xe",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "open_xs",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "open_xe",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "periodic_y",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "symmetric_ys",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "symmetric_ye",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "open_ys",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "open_ye",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "nested",
+          "dimensions": 3,
+          "kind": "fixed"
+        },
+        {
+          "name": "nio_tasks_per_group",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "nio_groups",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "ifire",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fuel_read",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fuel_cat",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_num_ignitions",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_ros1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_clamp",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_x1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_y1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_x1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_y1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_radius1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_time1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_time1",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_ros2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_x2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_y2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_x2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_y2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_radius2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_start_time2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_end_time2",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_ignition_ros3",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fmoist_run",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fmoist_freq",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fmoist_dt",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fmc_read",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_print_msg",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_print_file",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_const_time",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_const_grnhfx",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_const_grnqfx",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_test_steps",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_type",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_height",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_start_x",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_start_y",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_end_x",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_mountain_end_y",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_topo_from_atm",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_use_windrf",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_wind_log_interp",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_boundary_guard",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fuel_left_irl",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fuel_left_jrl",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_atm_feedback",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_back_weight",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_grows_only",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_viscosity",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "sfire_upwinding",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_fuel_left_method",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_lfn_ext_up",
+          "dimensions": 1,
+          "kind": "fixed"
+        },
+        {
+          "name": "fire_advection",
+          "dimensions": 1,
+          "kind": "fixed"
+        }
+      ]
+    },
+    "data": {
+      "coverage": "declared-only",
+      "logical_dataset_count": 1,
+      "staged_input_bytes": 17739,
+      "transferred_bytes": null,
+      "datasets": [
+        {
+          "dataset_id": "wrf-sfire-upstream-hill-case",
+          "version": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+          "role": "model-input",
+          "assets": [
+            {
+              "path": "test/em_fire/hill/namelist.input",
+              "sha256": "619502dd1209c32cdda2d87f06a08b4bee2f1c541fcd2daec3a0f348fd464327",
+              "size_bytes": 11355
+            },
+            {
+              "path": "test/em_fire/hill/namelist.fire",
+              "sha256": "e3b28c41dbfcc49cce982d5c8311f093ae19223927195bcd44e65096d660a2c7",
+              "size_bytes": 3867
+            },
+            {
+              "path": "test/em_fire/hill/input_sounding",
+              "sha256": "020123fb2cfb2375fd45f05409d2c7e0a374490a2adcf306273a698ccfe026c7",
+              "size_bytes": 2517
+            }
+          ]
+        }
+      ],
+      "generated_configuration": [
+        {
+          "path": "namelist.input",
+          "sha256": "dfed4f2c208751a9180508c267b98f57a9a8d3ebadeb70a9b566ceb580fac003",
+          "size_bytes": 11337
+        },
+        {
+          "path": "namelist.fire",
+          "sha256": "e3b28c41dbfcc49cce982d5c8311f093ae19223927195bcd44e65096d660a2c7",
+          "size_bytes": 3867
+        },
+        {
+          "path": "input_sounding",
+          "sha256": "020123fb2cfb2375fd45f05409d2c7e0a374490a2adcf306273a698ccfe026c7",
+          "size_bytes": 2517
+        },
+        {
+          "path": "run_case.py",
+          "sha256": "9f14775993534ffda9a691a6cb65cd572c131220fb67fafa4175789c029e4182",
+          "size_bytes": 124
+        }
+      ]
+    },
+    "compute": {
+      "wall_seconds": 11.1595256720002,
+      "cpu_seconds": 10.458343,
+      "peak_process_rss_bytes": 193568768,
+      "scope": "native-local-process-tree",
+      "device": "cpu",
+      "cache_state": "uncontrolled",
+      "scope_limits": "No remote-node, GPU or aggregate-concurrent-memory accounting",
+      "hardware_id": "local-linux-arm64-container",
+      "architecture": "aarch64",
+      "os": "Linux",
+      "logical_cpus": 10,
+      "accelerator_seconds": null,
+      "compute_usd": null,
+      "preparation_cpu_seconds": null,
+      "training_cpu_seconds": null
+    }
+  },
+  "measurement_implementation_sha256": "89310343244c28ec489dc8cea7f83fb37203dcdcd79b4ea1a3a62ce0ce7d2523",
+  "case_sha256": "b482330de84097551167e4a3a3e206da1f4b532ab7c3efaf8c18198c6d42d1dc",
+  "scientific_accuracy_validated": false,
+  "eligible_for_benchmark": false
+}

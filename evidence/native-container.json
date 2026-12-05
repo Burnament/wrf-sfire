@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "image": "burnament-wrf-sfire:9801186",
+  "local_image_id": "sha256:24487fffe9b0580ce7fb6c637d1faf46fc574c9a260af267c16b55e6299bb4b2",
+  "network": "none",
+  "exit_code": 0,
+  "native_report_sha256": "b94375db5bd88c392d3e3d4709d19a64e3900eeca0fe7e4fcea390cc718ee2c3"
+}

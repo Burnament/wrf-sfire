@@ -6,5 +6,5 @@ RUN git clone --filter=blob:none --no-checkout https://github.com/openwfm/WRF-SF
 WORKDIR /engine
 ENV NETCDF=/usr NETCDFF=/usr WRF_EM_CORE=1 WRF_NMM_CORE=0 NETCDF_classic=1
 RUN printf '1\n0\n' | ./configure > configure.log 2>&1; cat configure.log; test -f configure.wrf
-RUN sed -i 's/-fbacktrace/-fbacktrace -fallow-argument-mismatch/g' configure.wrf && ./compile -j 2 em_fire > compile.log 2>&1 || { tail -n 60 compile.log; exit 1; }; test -x main/ideal.exe && test -x main/wrf.exe
+RUN sed -i 's/-fbacktrace/-fbacktrace -fallow-argument-mismatch/g' configure.wrf && sed -i 's/-lwrfio_nf -L\/usr\/lib/-lwrfio_nf -L\/usr\/lib -lnetcdff -lnetcdf/' configure.wrf && ./compile -j 2 em_fire > compile.log 2>&1 || { tail -n 60 compile.log; exit 1; }; test -x main/ideal.exe && test -x main/wrf.exe || { tail -n 80 compile.log; exit 1; }
 CMD ["/bin/bash"]

@@ -51,8 +51,7 @@ configuration, hardware, runtime and input provenance for real runs.
    then return a provenance-preserving bundle through [coordination](coordination.md).
 
 **Current implementation:** shared validation, polygon normalization and request/return
-handling exist. Native WRF-SFIRE execution and an end-to-end WRF-SFIRE adapter have not
-been implemented or scientifically validated here.
+handling exist. A native/component smoke now runs locally; see [native setup](native.md). An end-to-end historical benchmark adapter and scientific validation remain pending.
 
 The template also carried an [ELMFIRE historical importer](elmfire-import.md).
 It is retained as inherited tooling and is not a native adapter for this model.
@@ -65,3 +64,7 @@ It is retained as inherited tooling and is not a native adapter for this model.
 
 [References and citing literature](literature.md) record the seed publications and
 the scope of the citation search. Sources reviewed on 2026-12-04.
+
+## Native setup update — 2026-12-05
+
+A pinned Linux build and shortened upstream hill SFIRE smoke now execute locally. See [native execution](native.md) for the source, container recipe, receipts and remaining historic-adapter/validation gaps.

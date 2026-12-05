@@ -1,0 +1,788 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "wrf-sfire",
+  "purpose": "native-smoke",
+  "scenario_id": "upstream-hill-sfire-shortened-20s",
+  "engine_commit": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+  "hardware_id": "local-linux-arm64-container",
+  "argv": [
+    "/usr/bin/python3",
+    "{output}/run_case.py"
+  ],
+  "native_executables": [
+    "main/ideal.exe",
+    "main/wrf.exe"
+  ],
+  "cwd": "{output}",
+  "generated_inputs": {
+    "namelist.input": " &time_control\n run_days                            = 0,\n run_hours                           = 0,\n run_minutes                         = 0, \n run_seconds                         = 20, \n start_year                          = 0001, 0001, 0001,\n start_month                         = 01,   01,   01,\n start_day                           = 01,   01,   01,\n start_hour                          = 00,   00,   00,\n start_minute                        = 00,   01,   01,\n start_second                        = 00,   00,   00,\n end_year                            = 0001, 0001, 0001,\n end_month                           = 01,   01,   01,\n end_day                             = 01,   01,   01,\n end_hour                            = 00,   00,   00,\n end_minute                          = 0, 0, 0, \n end_second                          = 20, 20, 20, \n history_interval_s                  = 10, 10, 10, \n frames_per_outfile                  = 20000, 1000, 1000,\n restart                             = .false.,\n restart_interval_s                  = 10000\n io_form_history                     = 2\n io_form_restart                     = 2\n io_form_input                       = 2\n io_form_boundary                    = 2\n debug_level                         = 1 \n cycling                             = F\n /\n\n &domains\n time_step                           = 0,\n !time_step                           = 5,\n time_step_fract_num                 = 25,\n time_step_fract_den                 = 100,\n max_dom                             = 1,\n s_we                                = 1,     1,     1,\n e_we                                = 42,    43,    43,\n s_sn                                = 1,     1,     1,\n e_sn                                = 42,    43,    43,\n s_vert                              = 1,     1,     1,\n e_vert                              = 41,    41,    41,\n dx                                  = 60,    30,    10,\n dy                                  = 60,    30,    10,\n ztop                                = 1500, 1500, 1500,\n grid_id                             = 1,     2,     3,\n parent_id                           = 0,     1,     2,\n i_parent_start                      = 0,     1,    1,\n j_parent_start                      = 0,     1,    1,\n parent_grid_ratio                   = 1,     2,     3,\n parent_time_step_ratio              = 1,     2,     3,\n feedback                            = 1,\n smooth_option                       = 0\n sr_x                                = 10,     0,     0\n sr_y                                = 10,     0,     0\n /\n\n &physics\n mp_physics                          = 0,     0,     0,\n ra_lw_physics                       = 0,     0,     0,\n ra_sw_physics                       = 0,     0,     0,\n radt                                = 30,    30,    30,\n sf_sfclay_physics                   = 0,     0,     0,\n sf_surface_physics                  = 0,     0,     0,\n bl_pbl_physics                      = 0,     0,     0,\n bldt                                = 0,     0,     0,\n cu_physics                          = 0,     0,     0,\n cudt                                = 0,     0,     0,\n isfflx                              = 1,\n ifsnow                              = 0,\n icloud                              = 0,\n num_soil_layers                     = 5,\n mp_zero_out                         = 0,\n /\n\n &fdda\n /\n\n &dynamics\n rk_ord                              = 3,\n diff_opt                            = 2,\n km_opt                              = 2,\n damp_opt                            = 0,\n zdamp                               = 5000.,  5000.,  5000.,\n dampcoef                            = 0.2,    0.2,    0.2\n khdif                               = 0.05,   0.05,   0.05,\n kvdif                               = 0.05,   0.05,   0.05,\n smdiv                               = 0.1,    0.1,    0.1,\n emdiv                               = 0.01,   0.01,   0.01,\n epssm                               = 0.1,    0.1,    0.1\n mix_full_fields                     = .true., .true., .true.,\n non_hydrostatic                     = .true., .true., .true.,\n h_mom_adv_order                     = 5,      5,      5,\n v_mom_adv_order                     = 3,      3,      3,\n h_sca_adv_order                     = 5,      5,      5,\n v_sca_adv_order                     = 3,      3,      3,\n time_step_sound                     = 20,     20,     20,\n moist_adv_opt                       = 1,      1,      1,\n scalar_adv_opt                      = 1,      1,      1,\n /\n\n &bdy_control\n periodic_x                          = .false.,.false.,.false.,\n symmetric_xs                        = .false.,.false.,.false.,\n symmetric_xe                        = .false.,.false.,.false.,\n open_xs                             = .true., .false.,.false.,\n open_xe                             = .true., .false.,.false.,\n periodic_y                          = .false.,.false.,.false.,\n symmetric_ys                        = .false.,.false.,.false.,\n symmetric_ye                        = .false.,.false.,.false.,\n open_ys                             = .true., .false.,.false.,\n open_ye                             = .true., .false.,.false.,\n nested                              = .false., .true., .true.,\n /\n\n &grib2\n /\n\n &namelist_quilt\n nio_tasks_per_group = 0,\n nio_groups = 1,\n /\n\n &fire ! be sure to set sr_x,sr_y in domains-namelist (to set refinement in x,y)\n ifire              = 1,    ! integer, = 0: no fire, 1=turn on sfire model\n fire_fuel_read     = 0,    ! integer, -1: from WPS, 0= use fire_fuel_cat, 1= by altitude\n fire_fuel_cat      = 3,    ! integer, if specified which fuel category?\n! ignition \n fire_num_ignitions = 2,         ! integer, only the first fire_num_ignition used, up to 5 allowed\n fire_ignition_ros1 = 0.1,      ! ignition rate of spread, m/s\n fire_ignition_clamp=1,         ! clamp ignition to grid\n fire_ignition_start_x1 = 1005,  ! start points of ignition lines, in m from lower left corner\n fire_ignition_start_y1 =  500,  ! start points of ignition lines, in m from lower left corner\n fire_ignition_end_x1 =   1005,  ! end points of ignition lines, in m from lower left corner\n fire_ignition_end_y1 =   1900,  ! end points of ignition lines, in m from lower left corner\n fire_ignition_radius1 =    18,  ! all within this radius will ignite, > fire mesh step\n fire_ignition_start_time1 = 2,  ! sec for ignition from the start\n fire_ignition_end_time1  =502,  ! sec for ignition from the start\n fire_ignition_ros2 = 0.01,      ! ignition rate of spread, m/s\n fire_ignition_start_x2 = 1503,  ! start points of ignition lines, in m from lower left corner\n fire_ignition_start_y2 =  500,  ! start points of ignition lines, in m from lower left corner\n fire_ignition_end_x2 =   1503,  ! end points of ignition lines, in m from lower left corner\n fire_ignition_end_y2 =   1900,  ! end points of ignition lines, in m from lower left corner\n fire_ignition_radius2 =    18,  ! all within this radius will ignite, > fire mesh step\n fire_ignition_start_time2 = 3,  ! sec for ignition from the start! end ignition for sfire\n fire_ignition_end_time2  =503,  ! sec for ignition from the start! end ignition for sfire\n fire_ignition_ros3 = 0.1,      ! ignition rate of spread, m/s\n !fire_ignition_start_x3 = 1400,  ! start points of ignition lines, in m from lower left corner\n !fire_ignition_start_y3 = 1400,  ! start points of ignition lines, in m from lower left corner\n !fire_ignition_end_x3 =   1400,  ! end points of ignition lines, in m from lower left corner\n !fire_ignition_end_y3 =   1400,  ! end points of ignition lines, in m from lower left corner\n !fire_ignition_radius3 =    50,  ! all within this radius will ignite, > fire mesh step\n !fire_ignition_start_time3 = 4,  ! sec for ignition from the start! end ignition for sfire\n !fire_ignition_end_time3  =  4,  ! sec for ignition from the start! end ignition for sfire\n! moisture model\n fmoist_run = .true.,        ! run moisture model\n fmoist_freq = 0,            ! use specified dt\n fmoist_dt = 10,             ! moisture model time step\n fire_fmc_read = 0,          ! initialize fuel moisture classes\n!\n! verbosity\n fire_print_msg     = 0, ! 1 print fire debugging messages\n fire_print_file    = 0,        ! 1 write files for matlab\n!\n! experiments\n!\n \n fire_const_time = -1.,         ! (s) if >0, time from start to stop fire evolution and keep heat output constant\n fire_const_grnhfx = -1,        ! (W/s) if both >=0, use this flux (meant to be used when fire_const_time=ignition time) \n fire_const_grnqfx = -1,        ! (W/s) if both >=0, use this flux (meant to be used when fire_const_time=ignition time) \n fire_test_steps=0,             ! >0 = on first call, do specified number of steps and terminate (testing only)\n fire_mountain_type=1,          ! in ideal: 0=none, 1= hill, 2=EW ridge, 3=NS ridge\n fire_mountain_height=100.,     ! (m) ideal mountain height\n fire_mountain_start_x=900.,   ! (m) coord of start of the mountain from lower left corder (just like ignition)\n fire_mountain_start_y=1000.,   ! (m) coord of start of the mountain from lower left corder (just like ignition)\n fire_mountain_end_x=1400.,     ! (m) coord of end of the mountain from lower left corder (just like ignition)\n fire_mountain_end_y=1600.,     ! (m) coord of end of the mountain from lower left corder (just like ignition)\n fire_topo_from_atm=0,          ! 0 = fire mesh topo set from fine-res data, 1 = populate by interpolating from atmosphere\n !delt_perturbation = 3.0,       ! Temperature perturbation for creating cold (negative) / warm (positive) bubble [K], 0 turns it off\n !xrad_perturbation = 10000.0,   ! Horizontal radius of the bubble in E-W direction [m]\n !yrad_perturbation = 10000.0,   ! Horizontal radius of the bubble in N-S direction [m]\n !zrad_perturbation = 1500.0,    ! Vertical radius of the bubble [m]\n !hght_perturbation = 1500.0,    ! Perturbation height - height at which the warm/cold bubble will be suspended [m]\n\n!\n! method switches for developers only, do not change!\n!\n fire_use_windrf=0,             ! if fire_wind_log_interp.ne.4: 0=ignore wind reduction factors, 1=multiply, 2=use to set fwh, 3=adjust fwh for z0\n fire_wind_log_interp = 1,      ! 1 = from fuel categores, 2=constant from atm, 3=bilinear from atm, 4=interpolation and wind reduction per Behave\n fire_boundary_guard = -1,      ! integer, number of cells to stop when fire close to the domain boundary, -1 turn off\n fire_fuel_left_irl=2,          ! refinement to integrate fuel_left, must be even\n fire_fuel_left_jrl=2,          ! refinement to integrate fuel_left, must be even\n fire_atm_feedback=1.0,         ! real, multiplier for heat fluxes, 1.=normal, 0.=turn off two-way coupling \n fire_back_weight=0.5,          ! RK timestepping coefficient, 0=forward, 0.5=Heun\n fire_grows_only=1,             ! if >0 level set function cannot increase = fire can only grow\n fire_viscosity=0.4,              ! artificial viscosity in level set method (max 1, needed with fire_upwinding=0)\n sfire_upwinding=3,              ! 0=none, 1=standard, 2=godunov, 3=eno, 4=sethian\n fire_fuel_left_method=1,        ! for now, use 1 only\n fire_lfn_ext_up=1.0,           ! 0.=extend level set function at boundary by reflection, 1.=always up\n fire_advection=1,              ! 0 = cawfe, 1 = use abs speed/slope in spread rate, then project on normal to fireline\n/\n",
+    "namelist.fire": "&fuel_scalars                      ! scalar fuel constants\nfire_wind_height = 6.096,          ! height to take wind from (m), 6.096 Behave, 0 to use fwh\ncmbcnst  = 17.433e+06,             ! J/kg combustion heat dry fuel\nhfgl     = 17.e4 ,                 ! W/m^2 heat flux to ignite canopy\nfuelmc_g = 0.08,                   ! ground fuel moisture, set = 0 for dry\n!jc fuelmc_g = 0.09,                   ! ground fuel moisture, set = 0 for dry\nfuelmc_c = 1.00,                   ! canopy fuel moisture, set = 0 for dry\nnfuelcats = 13,                    ! number of fuel categories used\nno_fuel_cat = 14                   ! extra category for no fuel\nno_fuel_cat2= 100                  ! all categories up to here are no fuel\nibeh =1                            ! ROS formula: 0 =  MacArthur, 1 = Rothermel, 2 = Balbi\n/\n\n&fuel_categories                 \n fuel_name = \n'1: Short grass (1 ft)',\n'2: Timber (grass and understory)',\n'3: Tall grass (2.5 ft)',\n'4: Chaparral (6 ft)',\n'5: Brush (2 ft) ',\n'6: Dormant brush, hardwood slash',\n'7: Southern rough',\n'8: Closed timber litter',\n'9: Hardwood litter',\n'10: Timber (litter + understory)',\n'11: Light logging slash',\n'12: Medium logging slash',\n'13: Heavy logging slash',\n'14: no fuel'\n windrf= 0.36, 0.36, 0.44,  0.55,  0.42,  0.44,  0.44,\n         0.36, 0.36, 0.36,  0.36,  0.43,  0.46, 1e-7\n fgi =  0.166, 0.897, 0.675, 2.468, 0.785, 1.345, 1.092, \n!jc fgi=  0.166, 0.897, 1.076, 2.468, 0.785, 1.345, 1.092\n        1.121, 0.780, 2.694, 2.582, 7.749, 13.024, 1.e-7, \n fueldepthm=0.305, 0.305, 0.762, 1.829, 0.61,  0.762, 0.762, \n            0.061, 0.061, 0.305, 0.305, 0.701, 0.914, 0.305,\n savr = 3500., 2784., 1500., 1739., 1683., 1564., 1562.,  \n        1889., 2484., 1764., 1182., 1145., 1159., 3500.,\n fuelmce = 0.12, 0.15, 0.25, 0.20, 0.20, 0.25, 0.40,  \n           0.30, 0.25, 0.25, 0.15, 0.20, 0.25, 0.12,  \n fueldens = 32.,32.,32.,32.,32.,32.,32. ,\n            32.,32.,32.,32.,32.,32.,32. , ! 32 if solid, 19 if rotten\n st = 0.0555, 0.0555, 0.0555, 0.0555, 0.0555, 0.0555, 0.0555,\n      0.0555, 0.0555, 0.0555, 0.0555, 0.0555, 0.0555, 0.0555,\n se = 0.010, 0.010, 0.010, 0.010, 0.010, 0.010, 0.010,\n      0.010, 0.010, 0.010, 0.010, 0.010, 0.010, 0.010, \n ! ----- Notes on weight: (4) - best fit of Latham data;\n !                 (5)-(7) could be 60-120; (8)-(10) could be 300-1600;\n !                 (11)-(13) could be 300-1600\n weight = 7.,  7.,  7., 180., 100., 100., 100.,  \n         900., 900., 900., 900., 900., 900., 7. ,\n! !----- 1.12083 is 5 tons/acre.  5-50 tons/acre orig., 100-300 after blowdown\n! fci_d = 0., 0., 0., 1.123, 0., 0., 0.,  \n!      1.121, 1.121, 1.121, 1.121, 1.121, 1.121, 0., \n! fct = 60., 60., 60., 60., 60., 60., 60.,  \n!      60., 120., 180., 180., 180., 180. , 60., \n! ichap = 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\n  ffw =   0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9,\n          0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9,\n  adjr0 = 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n  adjrw = 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n  adjrs = 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, \n /\n\n&moisture\nmoisture_class_name = \n'1 hour fine fuel',\n'10 hour fine fuel',\nmoisture_classes=2,   ! number of classes\ndrying_model=1, 1,    ! number of model - only 1= equilibrium moisture Van Wagner (1972) per Viney (1991)  allowed at this moment\ndrying_lag=10.0, 100.0,   ! so-called 10hr and 100hr fuel\nwetting_model=1, 1,   ! number of model - only 1= allowed at this moment\nwetting_lag=14.0, 140.0,  ! 14 is callibrated to VanWagner&Pickett 1985, Canadian fire danger rating system \nsaturation_moisture=2.5, 2.5, ! ditto\nsaturation_rain = 8.0,8.0, !  stronger rain than this (mm/h) does not make much difference.\nrain_threshold = 0.05,0.05 ! mm/h rain too weak to wet anything.\n/\n\n",
+    "input_sounding": " 1000.00      300.00      14.00\n   250.00     300.45      14.00      -7.88      -3.58\n   750.00     301.25      14.00      -6.94      -0.89\n  1250.00     302.47      13.50      -5.17       1.33\n  1750.00     303.93      11.10      -2.76       2.84\n  2250.00     305.31       9.06       0.01       3.47\n  2750.00     306.81       7.36       2.87       3.49\n  3250.00     308.46       5.95       5.73       3.49\n  3750.00     310.03       4.78       8.58       3.49\n  4250.00     311.74       3.82      11.44       3.49\n  4750.00     313.48       3.01      14.30       3.49\n  5250.00     315.24       2.36      17.15       3.49\n  5750.00     317.18       1.80      20.01       3.49\n  6250.00     319.02       1.41      22.87       3.49\n  6750.00     320.88       1.07      25.73       3.49\n  7250.00     322.80       0.80      27.15       3.49\n  7750.00     324.87       0.60      27.15       3.49\n  8250.00     326.86       0.43      27.15       3.49\n  8750.00     328.89       0.32      27.15       3.49\n  9250.00     330.39       0.24      27.15       3.49\n  9750.00     332.80       0.17      27.15       3.49\n 10250.00     335.23       0.10      27.15       3.49\n 10750.00     337.31       0.08      27.15       3.49\n 11250.00     339.55       0.05      27.15       3.49\n 11750.00     342.82       0.03      27.15       3.49\n 12250.00     349.88       0.04      27.15       3.49\n 12750.00     357.34       0.04      27.15       3.49\n 13250.00     364.91       0.04      27.15       3.49\n 13750.00     373.22       0.04      27.15       3.49\n 14250.00     381.67       0.04      27.15       3.49\n 14750.00     390.29       0.04      27.15       3.49\n 15250.00     398.91       0.04      27.15       3.49\n 15750.00     407.53       0.04      27.15       3.49\n 16250.00     416.15       0.04      27.15       3.49\n 16750.00     424.77       0.04      27.15       3.49\n 17250.00     433.39       0.04      27.15       3.49\n 17750.00     442.01       0.04      27.15       3.49\n 18250.00     450.63       0.04      27.15       3.49\n 18750.00     459.25       0.04      27.15       3.49\n 19250.00     467.87       0.04      27.15       3.49\n 19750.00     476.49       0.04      27.15       3.49\n 20250.00     485.11       0.04      27.15       3.49\n 20750.00     493.73       0.04      27.15       3.49\n 21250.00     502.35       0.04      27.15       3.49\n 21750.00     510.97       0.04      27.15       3.49\n 22250.00     519.59       0.04      27.15       3.49\n 22750.00     528.21       0.04      27.15       3.49\n\n",
+    "run_case.py": "import subprocess\nsubprocess.run(['{engine_root}/main/ideal.exe'],check=True)\nsubprocess.run(['{engine_root}/main/wrf.exe'],check=True)\n"
+  },
+  "expected_outputs": [
+    "wrfinput_d01",
+    "wrfout_d01*"
+  ],
+  "parameter_inventory": {
+    "coverage": "declared-only; fuel table and effective defaults incomplete",
+    "entries": [
+      {
+        "name": "run_days",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "run_hours",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "run_minutes",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "run_seconds",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_year",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_month",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_day",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_hour",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_minute",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "start_second",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_year",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_month",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_day",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_hour",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_minute",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "end_second",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "history_interval_s",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "frames_per_outfile",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "restart",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "restart_interval_s",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "io_form_history",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "io_form_restart",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "io_form_input",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "io_form_boundary",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "debug_level",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "time_step",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "time_step_fract_num",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "time_step_fract_den",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "max_dom",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "s_we",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "e_we",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "s_sn",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "e_sn",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "s_vert",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "e_vert",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "dx",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "dy",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "ztop",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "grid_id",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "parent_id",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "i_parent_start",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "j_parent_start",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "parent_grid_ratio",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "parent_time_step_ratio",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "feedback",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "smooth_option",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "sr_x",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "sr_y",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "mp_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "ra_lw_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "ra_sw_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "radt",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "sf_sfclay_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "sf_surface_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "bl_pbl_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "bldt",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "cu_physics",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "cudt",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "isfflx",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "ifsnow",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "icloud",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "num_soil_layers",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "mp_zero_out",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "rk_ord",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "diff_opt",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "km_opt",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "damp_opt",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "zdamp",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "dampcoef",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "khdif",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "kvdif",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "smdiv",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "emdiv",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "epssm",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "mix_full_fields",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "non_hydrostatic",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "h_mom_adv_order",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "v_mom_adv_order",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "h_sca_adv_order",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "v_sca_adv_order",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "time_step_sound",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "moist_adv_opt",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "scalar_adv_opt",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "periodic_x",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "symmetric_xs",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "symmetric_xe",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "open_xs",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "open_xe",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "periodic_y",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "symmetric_ys",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "symmetric_ye",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "open_ys",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "open_ye",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "nested",
+        "dimensions": 3,
+        "kind": "fixed"
+      },
+      {
+        "name": "nio_tasks_per_group",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "nio_groups",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "ifire",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fuel_read",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fuel_cat",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_num_ignitions",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_ros1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_clamp",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_x1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_y1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_x1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_y1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_radius1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_time1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_time1",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_ros2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_x2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_y2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_x2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_y2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_radius2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_start_time2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_end_time2",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_ignition_ros3",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fmoist_run",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fmoist_freq",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fmoist_dt",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fmc_read",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_print_msg",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_print_file",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_const_time",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_const_grnhfx",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_const_grnqfx",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_test_steps",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_type",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_height",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_start_x",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_start_y",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_end_x",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_mountain_end_y",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_topo_from_atm",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_use_windrf",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_wind_log_interp",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_boundary_guard",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fuel_left_irl",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fuel_left_jrl",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_atm_feedback",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_back_weight",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_grows_only",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_viscosity",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "sfire_upwinding",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_fuel_left_method",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_lfn_ext_up",
+        "dimensions": 1,
+        "kind": "fixed"
+      },
+      {
+        "name": "fire_advection",
+        "dimensions": 1,
+        "kind": "fixed"
+      }
+    ]
+  },
+  "data_coverage": "declared-only",
+  "datasets": [
+    {
+      "dataset_id": "wrf-sfire-upstream-hill-case",
+      "version": "9801186f3ef8a500ec106aecfdcb051c4d1e38db",
+      "role": "model-input",
+      "files": [
+        "test/em_fire/hill/namelist.input",
+        "test/em_fire/hill/namelist.fire",
+        "test/em_fire/hill/input_sounding"
+      ]
+    }
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1"
+  }
+}
